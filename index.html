@@ -1,4 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Red Toy Poodle Puppies in Ventura, CA | AKC Breeder | USA Poodle</title>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Application form (2026-12-13) */
+.app-form{background:#fff; border-radius:14px; padding:1.6em; margin-top:2.4em; box-shadow:0 2px 14px rgba(0,0,0,.06); max-width:760px}
+.app-form h3{margin-top:0; font-size:1.4rem}
+.app-form .row{display:grid; grid-template-columns:1fr 1fr; gap:1em}
+@media (max-width:640px){.app-form .row{grid-template-columns:1fr}}
+.app-form label{display:block; font-weight:700; font-size:.88rem; margin:.9em 0 .3em}
+.app-form label .opt{font-weight:400; color:var(--ink-soft)}
+.app-form input,.app-form select,.app-form textarea{width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:.65em .75em; border:1px solid #d9cfc7; border-radius:8px; background:#fffdfb}
+.app-form textarea{min-height:110px}
+.app-form input:focus,.app-form select:focus,.app-form textarea:focus{outline:2px solid var(--red); border-color:transparent}
+.app-form .note{font-size:.95rem; color:var(--ink-soft); margin-top:1em}
+.app-form .done{display:none; background:var(--blush); color:var(--red-deep); padding:1em; border-radius:8px; margin-top:1em}
+.app-form .err{color:#b00020; font-size:.95rem; margin-top:.6em}
+.app-form button{margin-top:1.2em; cursor:pointer}
+.app-form button:disabled{opacity:.7; cursor:default}
+</style><title>Red Toy Poodle Puppies in Ventura, CA | AKC Breeder | USA Poodle</title>
 <meta name="description" content="AKC red toy poodle breeder in Ventura, California. Home-raised puppies, available now: red girls Fable 5.2 and Pixel, sisters born October 20, 2026. Serving Southern California. Call (805) 888-0133.">
 <link rel="canonical" href="https://usapoodle.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -737,9 +752,65 @@ footer .links a{color:inherit}
       <div class="step"><span class="n">4</span><div><h4>Updates as Puppies Grow</h4><p>Weekly photos, growth notes, and temperament observations — you watch the journey unfold.</p></div></div>
       <div class="step"><span class="n">5</span><div><h4>Go-Home Day</h4><p>Health records, vaccination history, and care guidance for a smooth transition — plus your puppy's AKC registration (fees prepaid), lifetime microchip registration, the AKC name you've chosen, and a formal pedigree certificate.</p></div></div>
     </div>
-    <div class="btn-row"><a class="btn btn-solid" href="#top">Start Your Puppy Application</a></div>
+    <form class="app-form" id="application-form" novalidate>
+      <h3>Puppy Application</h3>
+      <p class="note" style="margin-top:0">Just your name, email and phone to start. Andy will call or text you, usually the same day. Everything else is optional.</p>
+      <div class="row">
+        <div><label for="af-name">Your name</label><input id="af-name" name="name" type="text" autocomplete="name" required></div>
+        <div><label for="af-phone">Phone</label><input id="af-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <label for="af-email">Email</label><input id="af-email" name="email" type="email" autocomplete="email" required>
+      <label for="af-puppy">Which puppy? <span class="opt">(optional)</span></label>
+      <select id="af-puppy" name="puppy">
+        <option value="">Not sure yet</option>
+        <option>Pixel</option>
+        <option>Fable 5.2</option>
+        <option>Either one</option>
+        <option>Waitlist for a future litter</option>
+      </select>
+      <div class="row">
+        <div><label for="af-city">City <span class="opt">(optional)</span></label><input id="af-city" name="city" type="text" autocomplete="address-level2"></div>
+        <div><label for="af-contact">Best way to reach you <span class="opt">(optional)</span></label>
+          <select id="af-contact" name="best_contact"><option value="">Any</option><option>Call</option><option>Text</option><option>Email</option><option>FaceTime</option></select></div>
+      </div>
+      <label for="af-msg">Tell us about your home <span class="opt">(optional: who lives there, other pets, work schedule, experience with dogs)</span></label>
+      <textarea id="af-msg" name="message"></textarea>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <button class="btn btn-solid" type="submit">Send My Application</button>
+      <p class="err" id="af-err" role="alert"></p>
+      <div class="done" id="af-done" role="status">Thank you! Your application is in. Andy will call or text you soon. Can't wait? Call or text <a href="tel:+18058880133">(805) 888-0133</a>.</div>
+    </form>
   </div>
 </section>
+<script>
+(function(){
+  var f=document.getElementById('application-form'); if(!f) return;
+  var err=document.getElementById('af-err'), done=document.getElementById('af-done'), btn=f.querySelector('button[type=submit]');
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); err.textContent='';
+    var name=f.name.value.trim(), email=f.email.value.trim(), phone=f.phone.value.trim();
+    if(!name||!email||!phone){ err.textContent='Please add your name, email and phone so Andy can reach you.'; return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent='Please check your email address.'; return; }
+    if(phone.replace(/\D/g,'').length<10){ err.textContent='Please check your phone number (10 digits).'; return; }
+    if(f._honey.value) return;
+    var data={
+      _subject:'New puppy application: '+name,
+      _template:'table',
+      _replyto:email,
+      name:name, phone:phone, email:email,
+      puppy:f.puppy.value||'Not sure yet', city:f.city.value.trim(),
+      best_contact:f.best_contact.value||'Any', message:f.message.value.trim(),
+      page:location.href, sent_at:new Date().toString()
+    };
+    btn.disabled=true; btn.textContent='Sending...';
+    fetch('https://formsubmit.co/ajax/socalhass@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok||j.success==='false'||j.success===false) throw new Error(j.message||('HTTP '+r.status)); }); })
+      .then(function(){ f.querySelectorAll('input,select,textarea,button').forEach(function(el){el.disabled=true;}); btn.textContent='Sent'; done.style.display='block'; })
+      .catch(function(){ btn.disabled=false; btn.textContent='Send My Application';
+        err.innerHTML='Sorry, that didn\'t go through. Please call or text Andy at <a href="tel:+18058880133">(805) 888-0133</a>, or email <a href="mailto:socalhass@gmail.com?subject=Puppy%20application%20from%20'+encodeURIComponent(name)+'&body='+encodeURIComponent('Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nPuppy: '+(f.puppy.value||'')+'\n'+f.message.value)+'">socalhass@gmail.com</a>.'; });
+  });
+})();
+</script>
 
 <section class="band-red">
   <div class="wrap">
